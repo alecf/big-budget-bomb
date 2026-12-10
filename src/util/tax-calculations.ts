@@ -3,6 +3,7 @@ import type {
   SaltScenarioData,
   StateName,
   StateTaxResult,
+  TaxBracket,
 } from "./tax-data";
 import {
   federalTaxBrackets,
@@ -46,8 +47,7 @@ const calculateStateTaxWithBrackets = (
   if (!stateBrackets) return 0;
 
   // Map filing status to state bracket system (some states may not have all filing statuses)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let brackets: any = stateBrackets.single; // Default fallback
+  let brackets: readonly TaxBracket[] = stateBrackets.single; // Default fallback
 
   // For now, most states only have single and marriedJointly brackets
   // Use marriedJointly for married filing jointly, otherwise default to single
@@ -192,8 +192,8 @@ export const generateSaltComparisonData = (
     newLawCap === SALT_CAP_CONSTANTS.BBB_BASE_CAP
       ? "BBB ($40k Cap)"
       : newLawCap === SALT_CAP_CONSTANTS.CURRENT_CAP
-      ? "BBB ($10k Cap - Phased Out)"
-      : `BBB ($${Math.round(newLawCap / 1000)}k Cap)`;
+        ? "BBB ($10k Cap - Phased Out)"
+        : `BBB ($${Math.round(newLawCap / 1000)}k Cap)`;
 
   return [
     {

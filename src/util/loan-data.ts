@@ -46,7 +46,8 @@ export const programPresets = [
     years: 5,
     annualCost: 0, // Most PhDs are fully funded
     isFunded: true,
-    fundedNote: "Most PhD programs are fully funded with tuition waiver + stipend",
+    fundedNote:
+      "Most PhD programs are fully funded with tuition waiver + stipend",
   },
   {
     id: "phd-unfunded",
@@ -89,7 +90,11 @@ export const programPresets = [
 // Base costs are set for public in-state; multipliers adjust for other types
 export const schoolTypes = [
   { value: "public-in-state", label: "Public (In-State)", multiplier: 1.0 },
-  { value: "public-out-of-state", label: "Public (Out-of-State)", multiplier: 1.5 },
+  {
+    value: "public-out-of-state",
+    label: "Public (Out-of-State)",
+    multiplier: 1.5,
+  },
   { value: "private", label: "Private", multiplier: 1.8 },
 ] as const;
 
