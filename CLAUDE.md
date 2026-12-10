@@ -11,7 +11,7 @@ Interactive tools to help Americans understand how the Big Beautiful Bill (Publi
 ```bash
 npm run dev      # Start dev server with Turbopack (http://localhost:3000)
 npm run build    # Build for production (static export to /out)
-npm run lint     # Run ESLint
+npm run lint     # Run Biome (biome check)
 ```
 
 ## Bill Content

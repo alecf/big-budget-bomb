@@ -1,5 +1,6 @@
 "use client";
 
+import maplibregl from "maplibre-gl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,11 +12,13 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 // Custom hook for session storage
-function useSessionStorage<T>(key: string, initialValue: T): [T, (value: T) => void] {
+function useSessionStorage<T>(
+  key: string,
+  initialValue: T,
+): [T, (value: T) => void] {
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === "undefined") {
       return initialValue;
@@ -29,32 +32,37 @@ function useSessionStorage<T>(key: string, initialValue: T): [T, (value: T) => v
     }
   });
 
-  const setValue = useCallback((value: T) => {
-    try {
-      setStoredValue(value);
-      if (typeof window !== "undefined") {
-        window.sessionStorage.setItem(key, JSON.stringify(value));
+  const setValue = useCallback(
+    (value: T) => {
+      try {
+        setStoredValue(value);
+        if (typeof window !== "undefined") {
+          window.sessionStorage.setItem(key, JSON.stringify(value));
+        }
+      } catch (error) {
+        console.log(error);
       }
-    } catch (error) {
-      console.log(error);
-    }
-  }, [key]);
+    },
+    [key],
+  );
 
   return [storedValue, setValue];
 }
 
 // Free geocoding service using OpenStreetMap Nominatim
-const geocodeZipCode = async (zipCode: string): Promise<{latitude: number, longitude: number} | null> => {
+const geocodeZipCode = async (
+  zipCode: string,
+): Promise<{ latitude: number; longitude: number } | null> => {
   try {
     const response = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&countrycodes=us&postalcode=${zipCode}&limit=1`
+      `https://nominatim.openstreetmap.org/search?format=json&countrycodes=us&postalcode=${zipCode}&limit=1`,
     );
     const data = await response.json();
-    
+
     if (data && data.length > 0) {
       return {
         latitude: parseFloat(data[0].lat),
-        longitude: parseFloat(data[0].lon)
+        longitude: parseFloat(data[0].lon),
       };
     }
     return null;
@@ -68,11 +76,14 @@ export default function SnapMap() {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const marker = useRef<maplibregl.Marker | null>(null);
-  
+
   // Use session storage for persisting form data
   const [zipCode, setZipCode] = useSessionStorage<string>("snap-zip-code", "");
-  const [taxSavings, setTaxSavings] = useSessionStorage<string>("snap-tax-savings", "");
-  
+  const [taxSavings, setTaxSavings] = useSessionStorage<string>(
+    "snap-tax-savings",
+    "",
+  );
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
@@ -111,7 +122,7 @@ export default function SnapMap() {
 
     try {
       const coordinates = await geocodeZipCode(zipCode);
-      
+
       if (coordinates) {
         // Center map on coordinates
         map.current.flyTo({
@@ -147,10 +158,14 @@ export default function SnapMap() {
           `)
           .addTo(map.current);
       } else {
-        setError("Could not find coordinates for this ZIP code. Please check the ZIP code and try again.");
+        setError(
+          "Could not find coordinates for this ZIP code. Please check the ZIP code and try again.",
+        );
       }
     } catch (err) {
-      setError("An error occurred while looking up the ZIP code. Please try again.");
+      setError(
+        "An error occurred while looking up the ZIP code. Please try again.",
+      );
       console.error("Geocoding error:", err);
     } finally {
       setIsLoading(false);
@@ -164,10 +179,13 @@ export default function SnapMap() {
     }
   }, [zipCode, mapReady, handleZipCodeLookup]);
 
-  const handleSubmit = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
-    handleZipCodeLookup();
-  }, [handleZipCodeLookup]);
+  const handleSubmit = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      handleZipCodeLookup();
+    },
+    [handleZipCodeLookup],
+  );
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
@@ -190,7 +208,8 @@ export default function SnapMap() {
             <CardHeader>
               <CardTitle>Your Information</CardTitle>
               <CardDescription>
-                Enter your ZIP code and tax savings to see the impact on SNAP recipients in your area
+                Enter your ZIP code and tax savings to see the impact on SNAP
+                recipients in your area
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -230,7 +249,8 @@ export default function SnapMap() {
                     />
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Tax savings from SALT deduction changes (calculated from /salt page)
+                    Tax savings from SALT deduction changes (calculated from
+                    /salt page)
                   </p>
                 </div>
 
@@ -295,10 +315,13 @@ export default function SnapMap() {
                   <strong>ZIP Code:</strong> {zipCode}
                 </p>
                 <p className="text-sm font-medium">
-                  <strong>Tax Savings:</strong> ${parseInt(taxSavings).toLocaleString()}
+                  <strong>Tax Savings:</strong> $
+                  {parseInt(taxSavings).toLocaleString()}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                  Detailed SNAP impact analysis will be available once we integrate recipient data and neighboring ZIP code calculations.
+                  Detailed SNAP impact analysis will be available once we
+                  integrate recipient data and neighboring ZIP code
+                  calculations.
                 </p>
               </div>
             </CardContent>
@@ -308,7 +331,8 @@ export default function SnapMap() {
         {/* Footer */}
         <div className="mt-8 text-center text-gray-400 text-sm">
           <p>
-            Map data © OpenStreetMap contributors. This site stores no data about you and doesn&apos;t track you in any way.
+            Map data © OpenStreetMap contributors. This site stores no data
+            about you and doesn&apos;t track you in any way.
           </p>
         </div>
       </div>

@@ -1,5 +1,16 @@
 "use client";
 
+import { useCallback, useState } from "react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,17 +28,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useCallback, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 
 import {
   calculateLoanMetrics,
@@ -36,11 +36,11 @@ import {
 } from "@/util/loan-calculations";
 import {
   type CalculationResult,
+  enrollmentStatuses,
   LOAN_CAP_CONSTANTS,
+  programPresets,
   type SchoolType,
   type StudentType,
-  enrollmentStatuses,
-  programPresets,
   schoolTypes,
   studentTypes,
 } from "@/util/loan-data";
@@ -199,13 +199,16 @@ export default function StudentLoanCalculator() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Costs vary significantly by school type. Select yours to get accurate estimates.
+              Costs vary significantly by school type. Select yours to get
+              accurate estimates.
             </p>
           </div>
 
           {/* Quick Presets */}
           <div>
-            <Label className="mb-2 block">Quick Start: Select a Program Type</Label>
+            <Label className="mb-2 block">
+              Quick Start: Select a Program Type
+            </Label>
             <div className="flex flex-wrap gap-2">
               {programPresets.map((preset) => (
                 <Button
@@ -224,11 +227,13 @@ export default function StudentLoanCalculator() {
           {isFundedProgram && (
             <div className="p-3 bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 rounded-lg">
               <p className="text-sm text-green-800 dark:text-green-200 font-medium">
-                💡 Most PhD programs are fully funded with tuition waiver + stipend ($33k-$50k/year).
+                💡 Most PhD programs are fully funded with tuition waiver +
+                stipend ($33k-$50k/year).
               </p>
               <p className="text-xs text-green-700 dark:text-green-300 mt-1">
-                If you&apos;re accepted to an unfunded PhD program, consider reapplying to funded programs.
-                Select &quot;PhD (Unfunded)&quot; above if you still want to calculate unfunded costs.
+                If you&apos;re accepted to an unfunded PhD program, consider
+                reapplying to funded programs. Select &quot;PhD (Unfunded)&quot;
+                above if you still want to calculate unfunded costs.
               </p>
             </div>
           )}
@@ -325,13 +330,17 @@ export default function StudentLoanCalculator() {
                 />
               </div>
               <p className="text-xs text-muted-foreground mt-1">
-                Adjusted for {schoolTypes.find(s => s.value === schoolType)?.label ?? "your school type"}.
-                Edit to match your specific program.
+                Adjusted for{" "}
+                {schoolTypes.find((s) => s.value === schoolType)?.label ??
+                  "your school type"}
+                . Edit to match your specific program.
               </p>
             </div>
 
             <div className="md:col-span-2">
-              <Label htmlFor="existing-loans">Existing Federal Student Loans</Label>
+              <Label htmlFor="existing-loans">
+                Existing Federal Student Loans
+              </Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">
                   $
@@ -378,7 +387,8 @@ export default function StudentLoanCalculator() {
                   {formatCurrency(results.totalProgramCost)}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {programLength} years × {formatCurrency(parseFloat(annualCost))}
+                  {programLength} years ×{" "}
+                  {formatCurrency(parseFloat(annualCost))}
                 </p>
               </CardContent>
             </Card>
@@ -444,7 +454,10 @@ export default function StudentLoanCalculator() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis type="number" tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+                    <XAxis
+                      type="number"
+                      tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+                    />
                     <YAxis dataKey="scenario" type="category" width={140} />
                     <Tooltip
                       formatter={(value, name) => [

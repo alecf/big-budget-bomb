@@ -287,7 +287,7 @@ export const statesTaxInfo = {
 // Lookup object to get display names from state codes
 export const stateLookup = {
   AL: "Alabama",
-  AK: "Alaska", 
+  AK: "Alaska",
   AZ: "Arizona",
   AR: "Arkansas",
   CA: "California",

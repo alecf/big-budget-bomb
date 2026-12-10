@@ -1,4 +1,14 @@
 "use client";
+import { useCallback, useState } from "react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,16 +26,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useCallback, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 
 // Import business logic and data
 import {
@@ -37,16 +37,19 @@ import {
 } from "@/util/tax-calculations";
 import {
   type FilingStatus,
-  SALT_CAP_CONSTANTS,
-  type StateName,
   filingStatuses,
   isAbovePhasedownThreshold,
-  statesTaxInfo,
+  SALT_CAP_CONSTANTS,
+  type StateName,
   stateLookup,
+  statesTaxInfo,
 } from "@/util/tax-data";
 
 // Custom hook for session storage
-function useSessionStorage<T>(key: string, initialValue: T): [T, (value: T) => void] {
+function useSessionStorage<T>(
+  key: string,
+  initialValue: T,
+): [T, (value: T) => void] {
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === "undefined") {
       return initialValue;
@@ -60,16 +63,19 @@ function useSessionStorage<T>(key: string, initialValue: T): [T, (value: T) => v
     }
   });
 
-  const setValue = useCallback((value: T) => {
-    try {
-      setStoredValue(value);
-      if (typeof window !== "undefined") {
-        window.sessionStorage.setItem(key, JSON.stringify(value));
+  const setValue = useCallback(
+    (value: T) => {
+      try {
+        setStoredValue(value);
+        if (typeof window !== "undefined") {
+          window.sessionStorage.setItem(key, JSON.stringify(value));
+        }
+      } catch (error) {
+        console.log(error);
       }
-    } catch (error) {
-      console.log(error);
-    }
-  }, [key]);
+    },
+    [key],
+  );
 
   return [storedValue, setValue];
 }
@@ -77,17 +83,35 @@ function useSessionStorage<T>(key: string, initialValue: T): [T, (value: T) => v
 export default function SaltCalculator() {
   // Use session storage for persisting form data
   const [agi, setAgi] = useSessionStorage<string>("salt-calculator-agi", "");
-  const [filingStatus, setFilingStatus] = useSessionStorage<FilingStatus>("salt-calculator-filing-status", "single");
-  const [selectedState, setSelectedState] = useSessionStorage<string>("salt-calculator-state", "");
-  const [estimatedStateTax, setEstimatedStateTax] = useSessionStorage<string>("salt-calculator-state-tax", "");
-  const [propertyTax, setPropertyTax] = useSessionStorage<string>("salt-calculator-property-tax", "");
-  const [estimatedFederalTax, setEstimatedFederalTax] = useSessionStorage<string>("salt-calculator-federal-tax", "");
-  
+  const [filingStatus, setFilingStatus] = useSessionStorage<FilingStatus>(
+    "salt-calculator-filing-status",
+    "single",
+  );
+  const [selectedState, setSelectedState] = useSessionStorage<string>(
+    "salt-calculator-state",
+    "",
+  );
+  const [estimatedStateTax, setEstimatedStateTax] = useSessionStorage<string>(
+    "salt-calculator-state-tax",
+    "",
+  );
+  const [propertyTax, setPropertyTax] = useSessionStorage<string>(
+    "salt-calculator-property-tax",
+    "",
+  );
+  const [estimatedFederalTax, setEstimatedFederalTax] =
+    useSessionStorage<string>("salt-calculator-federal-tax", "");
+
   // These don't need to be persisted as they're derived from the form data
   const [isStateTaxEstimate, setIsStateTaxEstimate] = useState<boolean>(false);
 
   // Derive showResults from the form data
-  const showResults = !!(agi && selectedState && estimatedFederalTax && estimatedStateTax);
+  const showResults = !!(
+    agi &&
+    selectedState &&
+    estimatedFederalTax &&
+    estimatedStateTax
+  );
 
   const handleCalculate = useCallback(() => {
     if (!agi || !selectedState) return;
@@ -104,7 +128,13 @@ export default function SaltCalculator() {
     setEstimatedStateTax(stateTaxResult.amount.toFixed(0));
     setIsStateTaxEstimate(stateTaxResult.isEstimate);
     // showResults is now derived from having all required data
-  }, [agi, selectedState, filingStatus, setEstimatedFederalTax, setEstimatedStateTax]);
+  }, [
+    agi,
+    selectedState,
+    filingStatus,
+    setEstimatedFederalTax,
+    setEstimatedStateTax,
+  ]);
 
   const getChartData = () => {
     if (!estimatedFederalTax || !estimatedStateTax) return [];
@@ -225,8 +255,8 @@ export default function SaltCalculator() {
         ? "text-red-600"
         : "text-green-600" // Total tax: red for increase, green for decrease
       : difference > 0
-      ? "text-green-600"
-      : "text-red-600"; // Tax savings: green for more savings, red for less savings
+        ? "text-green-600"
+        : "text-red-600"; // Tax savings: green for more savings, red for less savings
 
     return (
       <span className={`text-sm ${colorClass} font-medium`}>
@@ -374,7 +404,9 @@ export default function SaltCalculator() {
                 />
               </div>
               <p className="text-sm text-muted-foreground mt-1">
-                Enter your annual property tax amount. Leave blank if none. This will be combined with your state income tax for the total SALT deduction.
+                Enter your annual property tax amount. Leave blank if none. This
+                will be combined with your state income tax for the total SALT
+                deduction.
               </p>
             </div>
           </div>
@@ -451,9 +483,7 @@ export default function SaltCalculator() {
             <Card>
               <CardHeader>
                 <CardTitle>Property Tax</CardTitle>
-                <CardDescription>
-                  Annual property tax amount
-                </CardDescription>
+                <CardDescription>Annual property tax amount</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="relative">
@@ -468,7 +498,11 @@ export default function SaltCalculator() {
                   />
                 </div>
                 <p className="text-sm text-muted-foreground mt-2">
-                  Total SALT base: ${((parseFloat(estimatedStateTax) || 0) + (parseFloat(propertyTax) || 0)).toLocaleString()}
+                  Total SALT base: $
+                  {(
+                    (parseFloat(estimatedStateTax) || 0) +
+                    (parseFloat(propertyTax) || 0)
+                  ).toLocaleString()}
                 </p>
               </CardContent>
             </Card>
@@ -484,7 +518,8 @@ export default function SaltCalculator() {
             <CardHeader>
               <CardTitle>SALT Deduction Comparison</CardTitle>
               <CardDescription>
-                See how different SALT cap scenarios affect your total tax. SALT deduction includes state income tax and property tax.
+                See how different SALT cap scenarios affect your total tax. SALT
+                deduction includes state income tax and property tax.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -500,8 +535,8 @@ export default function SaltCalculator() {
                           name === "totalTax"
                             ? "Total Tax"
                             : name === "saltDeduction"
-                            ? "SALT Deduction"
-                            : "Tax Savings";
+                              ? "SALT Deduction"
+                              : "Tax Savings";
 
                         const currentValue =
                           currentCapData?.[name as keyof typeof currentCapData];
@@ -512,7 +547,10 @@ export default function SaltCalculator() {
                           !currentValue ||
                           value === undefined
                         ) {
-                          return [`$${Number(value ?? 0).toLocaleString()}`, displayName];
+                          return [
+                            `$${Number(value ?? 0).toLocaleString()}`,
+                            displayName,
+                          ];
                         }
 
                         const difference = Number(value) - Number(currentValue);
@@ -539,7 +577,8 @@ export default function SaltCalculator() {
                   <span className="text-red-600">Red = costs more</span>
                 </p>
                 <p>
-                  <strong>SALT Deduction:</strong> Includes both state income tax and property tax combined
+                  <strong>SALT Deduction:</strong> Includes both state income
+                  tax and property tax combined
                 </p>
                 <p>
                   <strong>Note:</strong> BBB cap phases down by 30% of income
