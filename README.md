@@ -29,7 +29,7 @@ Compare your tax liability under the current $10,000 SALT cap vs the new $40,000
 
 ### Prerequisites
 
-- Node.js 18.0 or later
+- Node.js 26 or later
 - [Bun](https://bun.sh)
 
 ### Installation

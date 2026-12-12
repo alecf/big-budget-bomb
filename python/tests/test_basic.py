@@ -14,7 +14,7 @@ def test_python_version():
 
     version = sys.version_info
     assert version.major == 3
-    assert version.minor >= 13
+    assert version.minor >= 15
 
 
 def test_imports():

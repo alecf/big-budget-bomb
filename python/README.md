@@ -5,7 +5,7 @@ This directory contains Python scripts and notebooks for data processing to supp
 ## Setup
 
 ### Requirements
-- Python 3.11 or higher
+- Python 3.15 or higher
 - Virtual environment (venv)
 
 ### Installation
@@ -68,7 +68,7 @@ Data sources will be added as needed for the Big Budget Bomb website functionali
 - **numpy**: Numerical computing
 
 ### Geospatial Stack
-- **fiona**: File I/O for geospatial data
+- **pyogrio** (via geopandas): File I/O for geospatial data
 - **pyproj**: Coordinate system transformations
 - **rasterio**: Raster data processing
 - **folium**: Interactive maps
