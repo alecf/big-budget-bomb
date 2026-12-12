@@ -272,7 +272,7 @@ export default function StudentLoansPage() {
 - [ ] All calculations match bill text (Section 81001)
 - [ ] Code follows existing SALT calculator patterns
 - [ ] No TypeScript errors
-- [ ] Passes Biome (`npm run lint`)
+- [ ] Passes Biome (`bun run lint`)
 
 ## Implementation Phases
 

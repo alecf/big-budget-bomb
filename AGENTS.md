@@ -9,15 +9,15 @@ Interactive tools to help Americans understand how the Big Beautiful Bill (Publi
 ## Commands
 
 ```bash
-npm run dev      # Start dev server with Turbopack (http://localhost:3000)
-npm run build    # Build for production (static export to /out)
-npm run lint     # Run Biome (biome check)
+bun run dev      # Start dev server with Turbopack (http://localhost:3000)
+bun run build    # Build for production (static export to /out)
+bun run lint     # Run Biome (biome check)
 ```
 
 ## Testing and Development Workflow
 
-- Validate changes with `npm run build`: it catches TypeScript errors and other compile problems. Run `npm run lint` too.
-- Do not start the dev server (`npm run dev`) or `npm run start` to test changes. Only suggest starting the dev server if the user asks for it.
+- Validate changes with `bun run build`: it catches TypeScript errors and other compile problems. Run `bun run lint` too.
+- Do not start the dev server (`bun run dev`) or `bun run start` to test changes. Only suggest starting the dev server if the user asks for it.
 - Fix any build or lint errors before moving on.
 
 ## Code Review Before Every Pull Request

@@ -30,20 +30,20 @@ Compare your tax liability under the current $10,000 SALT cap vs the new $40,000
 ### Prerequisites
 
 - Node.js 18.0 or later
-- npm, yarn, pnpm, or bun
+- [Bun](https://bun.sh)
 
 ### Installation
 
 ```bash
 git clone https://github.com/your-username/big-budget-bomb.git
 cd big-budget-bomb
-npm install
+bun install
 ```
 
 ### Development
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to see the application.
@@ -51,7 +51,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the application.
 ### Building for Production
 
 ```bash
-npm run build
+bun run build
 ```
 
 Static files are exported to the `out/` directory.
